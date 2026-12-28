@@ -30,7 +30,7 @@ test_that("ratings follow the archived question labels", {
     rating_column <- rating_fields$rating_column[index]
     name_column <- rating_fields$name_column[index]
     expect_match(export[[rating_column]][1], name_column, fixed = TRUE)
-    linked <- responses |> filter(.data$name_column == .env$name_column, response_key != "")
+    linked <- responses |> filter(.data$name_column == .env$name_column, label_matches)
     expected <- as.numeric(export[[rating_column]][match(linked$respondent_id, export$V1)])
     expect_equal(linked$rating, expected)
   }
@@ -42,17 +42,23 @@ test_that("ratings follow the archived question labels", {
   expect_error(prepare_survey(survey, name_crosswalk, politician_scores, incorrect_fields))
 })
 
-test_that("the common dictionary retains old mentions and treats slots alike", {
+test_that("the common dictionary retains historical mentions backed by answers", {
   historical <- read_csv("data/turk/cleansurvey.csv", show_col_types = FALSE) |>
     transmute(respondent_id = uniqid, recall_party, recall_order = as.character(recall_order))
   revised <- scored_mentions |> mutate(recall_order = as.character(recall_order))
-  expect_equal(nrow(anti_join(historical, revised, by = names(historical))), 0L)
-  expect_equal(nrow(scored_mentions), 1737L)
-  expect_equal(n_distinct(scored_mentions$respondent_id), 344L)
-  expect_equal(nrow(rated_mentions), 1202L)
+  removed <- anti_join(historical, revised, by = names(historical)) |>
+    left_join(
+      mutate(responses, recall_order = as.character(recall_order)),
+      by = names(historical), relationship = "one-to-one"
+    )
+  expect_equal(nrow(removed), 10L)
+  expect_true(all(removed$coding_status == "blank"))
+  expect_equal(nrow(scored_mentions), 1731L)
+  expect_equal(n_distinct(scored_mentions$respondent_id), 347L)
+  expect_equal(nrow(rated_mentions), 1191L)
   expect_equal(n_distinct(rated_mentions$respondent_id), 339L)
   newt <- responses |> filter(response_key == "newt gingrich", name_column == "rep_ex_1")
-  expect_equal(nrow(newt), 3L)
+  expect_equal(nrow(newt), 2L)
   expect_true(all(newt$name == "newt gingrich"))
   expect_true(all(is.na(responses$cfscore[responses$coding_status != "identified"])))
   expect_true(all(as.character(scored_mentions$party_relation[
@@ -112,7 +118,37 @@ test_that("prompted selections retain their explicit identities", {
   free_jeb <- responses |> filter(response_type == "free_recall", response_key == "jeb bush")
   expect_equal(nrow(free_jeb), 3L)
   expect_true(all(free_jeb$name == "jeb bush"))
-  expect_equal(nrow(prompted_mentions), 633L)
-  expect_equal(nrow(pooled_mentions), 1835L)
+  expect_equal(nrow(prompted_mentions), 595L)
+  expect_equal(nrow(pooled_mentions), 1786L)
   expect_false(anyDuplicated(select(pooled_mentions, respondent_id, name_column)) > 0)
+})
+
+test_that("mentions come from answers and ratings require matching slider labels", {
+  export <- read.csv(unz("data/turk/survey.zip", "survey/orig_data/Party_Exemplars2.csv"))
+  for (party in c("dem", "rep")) {
+    for (position in c("1", "2", "3", "mc")) {
+      slot <- paste0(party, "_ex_", position)
+      field <- if (position == "mc") {
+        paste0(party, "lead4")
+      } else {
+        paste0(party, "lead_", position, "_TEXT")
+      }
+      records <- filter(responses, name_column == slot)
+      raw <- export[match(records$respondent_id, export$V1), ]
+      expect_equal(records$response_key, normalize_name(coalesce(raw[[field]], "")))
+      if (position != "3") {
+        slider <- rating_fields$rating_column[rating_fields$name_column == slot]
+        label <- normalize_name(coalesce(raw[[slot]], ""))
+        answer <- records$response_key
+        same <- answer == label | (answer == "joseph biden" & label == "joe biden")
+        expected <- as.numeric(raw[[slider]])
+        expected[answer == "" | !same] <- NA_real_
+        expect_equal(records$rating, expected)
+      }
+    }
+  }
+  gore <- filter(responses, name_column == "dem_ex_mc", name == "al gore")
+  expect_equal(nrow(gore), 36L)
+  expect_true(all(is.na(gore$rating)))
+  expect_equal(sum(prompted_mentions$name == "joe biden"), 27L)
 })
