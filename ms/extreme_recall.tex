@@ -77,11 +77,11 @@ setwd(basedir)
 \end{comment}
 \doublespacing
 
-In November 2013, we surveyed participants through Amazon's Mechanical Turk \citep[see][]{berinsky2012}; \scoreRespondents{} respondents contribute identified, score-matched free recalls to the analysis. (See \ref{si_survey_dem} for a description of how we processed this data, and comparison to population benchmarks.) We asked the respondents, ``When you think about the Democratic (Republican) party, which political leader(s) first come to mind? Name up to three.'' We followed the open-ended question with a multiple-choice question that presented respondents a list of names and photos of political leaders and asked the respondents ``Is there another political leader that you haven't mentioned already who immediately comes to mind when you think about the Democratic (Republican) party?'' Among the Democrats, people choose between, Joseph Biden, Barney Frank, Bill Clinton, Hillary Clinton, Harry Reid, Ted Kennedy, Franklin Roosevelt, John Kerry, John Kennedy, Nancy Pelosi, Al Gore, Barack Obama. And among Republicans, between, Paul Ryan, John McCain, Rand Paul, Sarah Palin, Ronald Reagan, George W. Bush, John Boehner, Jeb Bush, Michele Bachmann, Ted Cruz, Chris Christie, Marco Rubio, Eric Cantor, Mitt Romney, and Mitch McConnell. We paired the responses with CF-Scores \citep{bonica2013}.
+In November 2013, we surveyed participants through Amazon's Mechanical Turk \citep[see][]{berinsky2012}; \scoreRespondents{} respondents contribute identified, score-matched free recalls to the analysis. (See \ref{si_survey_dem} for sample demographics.) We asked the respondents, ``When you think about the Democratic (Republican) party, which political leader(s) first come to mind? Name up to three.'' We followed the open-ended question with a multiple-choice question that presented respondents a list of names and photos of political leaders and asked the respondents ``Is there another political leader that you haven't mentioned already who immediately comes to mind when you think about the Democratic (Republican) party?'' Among the Democrats, people choose between, Joseph Biden, Barney Frank, Bill Clinton, Hillary Clinton, Harry Reid, Ted Kennedy, Franklin Roosevelt, John Kerry, John Kennedy, Nancy Pelosi, Al Gore, Barack Obama. And among Republicans, between, Paul Ryan, John McCain, Rand Paul, Sarah Palin, Ronald Reagan, George W. Bush, John Boehner, Jeb Bush, Michele Bachmann, Ted Cruz, Chris Christie, Marco Rubio, Eric Cantor, Mitt Romney, and Mitch McConnell. We paired the responses with CF-Scores \citep{bonica2013}.
 
-Respondents rated the first two freely recalled names and the prompted selection from each party on a seven-point liberal--conservative scale. There was no rating of the third free recall. Our primary rating analysis uses free recalls; the appendix also reports prompted selections and the pooled sample.
+The survey used a seven-point liberal--conservative scale to rate the first two freely recalled names and the prompted selection from each party. There was no rating of the third free recall. Our primary rating analysis uses free recalls; the appendix also reports prompted selections and the pooled sample.
 
-We find that people are likelier to recall prominent politicians (see Figure \ref{fig:fig1}). People recall politicians with more extreme CF-scores earlier and tend to rate recalled politicians toward their party's ideological endpoint (see \ref{si_recall}). These comparisons describe recall order and perceived ideological position; they do not establish whether recalled politicians are more extreme than Congress or whether respondents misperceive their positions.
+Barack Obama and George W. Bush account for the most scored free recalls in their respective parties (see Figure \ref{fig:fig1}). Across the two parties combined, first recalls have higher average party-directed CF-scores than second and third recalls. Respondents tend to rate recalled politicians toward the politician's party endpoint (see \ref{si_recall}). These comparisons describe recall order and perceived ideological position; they do not establish whether recalled politicians are more extreme than Congress or whether respondents misperceive their positions.
 
 \begin{figure}[ht]
   \centering
@@ -109,54 +109,55 @@ We find that people are likelier to recall prominent politicians (see Figure \re
 
 \section{Survey data}
 
-Because the answers to the politician recall survey questions were open-ended (respondents typed in names), the responses were quite ``noisy'' (in addition to misspellings, some respondents just used last names, some just first names, etc) so we had to take several steps to address this. The historical coding began with politicians whose exact name was used at least 3 times for at least one of the recall questions. Then, to determine whether other respondents were attempting to refer to these politicians, we checked whether the respondent referred to the same last name (for unique last names), common misspellings of the last or first names (oboma, reed, hilary), and common stems for very difficult to spell names (boe or boh for boehner, mccon for mcconnell). The revised analysis applies the union of these historical name assignments consistently across free-recall positions. We retain the historical defaults for ambiguous Bush and Clinton responses: senior or H.W. cues identify George H.W. Bush, other ambiguous Bush responses identify George W. Bush, and 'clinton' identifies Bill Clinton. Explicit 'Jeb Bush' responses identify Jeb Bush. Prompted selections use the identities on the menu. These defaults are coding conventions for ambiguous free responses.
+Because the answers to the politician recall survey questions were open-ended (respondents typed in names), the responses were quite ``noisy'' (in addition to misspellings, some respondents just used last names, some just first names, etc) so we had to take several steps to address this. The historical coding began with politicians whose exact name was used at least 3 times for at least one of the recall questions. Then, to determine whether other respondents were attempting to refer to these politicians, we checked whether the respondent referred to the same last name (for unique last names), common misspellings of the last or first names (oboma, reed, hilary), and common stems for very difficult to spell names (boe or boh for boehner, mccon for mcconnell). The revised analysis applies the union of these historical name assignments consistently across free-recall positions. We retain the historical defaults for ambiguous Bush and Clinton responses: senior or H.W. cues identify George H.W. Bush, other ambiguous Bush responses identify George W. Bush, and 'clinton' identifies Bill Clinton. Explicit 'Jeb Bush' responses identify Jeb Bush. These defaults are coding conventions for ambiguous free responses.
 
-The analysis uses the archived static CF-score for each identified politician. Prompted selections with an available score are retained, including Jeb Bush, Ted Kennedy, and Barney Frank; John F. Kennedy and Franklin D. Roosevelt have no verified score in the archived file. Free-recall name assignments otherwise retain the historical roster. The unit of analysis is a politician--respondent mention. Means weight mentions equally, and uncertainty is clustered by respondent. We use ordinary least squares with a small-sample cluster correction and $t(G-1)$ inference, where $G$ is the number of respondents in the model. Independents contribute to descriptive means but are excluded from in-party/out-party comparisons. Recall position and elicitation stage enter as categories; reported contrasts are unadjusted for multiple comparisons.
+We count the names respondents entered or selected. We use a rating only when the answer matches the name in the corresponding slider field, treating Joseph and Joe Biden as the same person. In 36 cases the recorded selection was Al Gore and the slider field named Harry Reid. We exclude those ratings and the 11 free and two prompted ratings with no recorded answer.
+
+The analysis uses the archived static CF-score for each identified politician. Prompted selections with an available score and matching rating are retained, including Jeb Bush, Ted Kennedy, and Barney Frank; John F. Kennedy and Franklin D. Roosevelt have no verified score in the archived file. Free-recall name assignments otherwise retain the historical roster. The unit of analysis is a politician--respondent mention. Means weight mentions equally, and uncertainty is clustered by respondent. We use ordinary least squares with a small-sample cluster correction and $t(G-1)$ inference, where $G$ is the number of respondents in the model. Independents contribute to descriptive means but are excluded from in-party/out-party comparisons. Recall position and elicitation stage enter as categories; reported contrasts are unadjusted for multiple comparisons.
 
 Table ~\ref{si_survey_dem} provides a synopsis.
 
 \begin{table}[ht]
 \small
-\caption{Sample Demographics Compared to Benchmarks}
+\caption{Sample Demographics}
 \centering
 \label{si_survey_dem}
-\begin{tabular}{l c c c}
+\begin{tabular}{l c c}
 \hline
-& Sample & 2012 ANES & 2010 Census\\
+& Sample & 2012 ANES\\
 \hline
-& & &\\
-\textbf{Age} & & &\\
-% External ANES/Census benchmark values are retained from the historical draft.
-18-29 & \sampleAgeYoung\% & & 19.2\%\\
-30-49 & \sampleAgeMiddle\% & & 31.7\%\\
-50+ & \sampleAgeOlder\% & & 49.2\%\\
-& & &\\
-\textbf{Gender} & & &\\
-Male & \sampleMale\% & & 49.1\%\\
-Female & \sampleFemale\% & & 50.9\%\\
-& & &\\
-\textbf{Race/Ethnicity} & & &\\
-White/Caucasian & \sampleWhite\% & & 63.7\% \\
-Black/African-American & \sampleBlack\% & & 12.2\%\\
-Asian/PI & \sampleAsianPacific\% & & 4.8\%\\
-Hispanic/Latino & \sampleHispanic\% & & 16.4\%\\
-Native American & \sampleNative\% & & 1.1\%\\
-Other/more than one & \sampleOtherRace\% & & 6.2\%\\
-& & &\\
-\textbf{Education} & & &\\
-Less than HS degree & \sampleLessHighSchool\% & & 8.9\%\\
-High school/GED & \sampleHighSchool\% & & 31.0\%\\
-Some college/2-year degree & \sampleCollege\% & &28.0\%\\
-4-year college degree & \sampleBachelor\% & & 18.0\%\\
-Graduate/professional degree & \sampleAdvanced\% & & 9.3\%\\
-& & &\\
-\textbf{Party Identification} & & &\\
-Democratic (inc. leaners) & \sampleDemocrat\% & 49.0\% &\\
-Republican (inc. leaners) & \sampleRepublican\% & 39.0\% &\\
-No party preference/Other & \sampleIndependent\% & 11.9\% &\\
+& &\\
+\textbf{Age} & &\\
+18-29 & \sampleAgeYoung\% &\\
+30-49 & \sampleAgeMiddle\% &\\
+50+ & \sampleAgeOlder\% &\\
+& &\\
+\textbf{Gender} & &\\
+Male & \sampleMale\% &\\
+Female & \sampleFemale\% &\\
+& &\\
+\textbf{Race/Ethnicity} & &\\
+White/Caucasian & \sampleWhite\% &\\
+Black/African-American & \sampleBlack\% &\\
+Asian/PI & \sampleAsianPacific\% &\\
+Hispanic/Latino & \sampleHispanic\% &\\
+Native American & \sampleNative\% &\\
+Other/more than one & \sampleOtherRace\% &\\
+& &\\
+\textbf{Education} & &\\
+Less than HS degree & \sampleLessHighSchool\% &\\
+High school/GED & \sampleHighSchool\% &\\
+Some college/2-year degree & \sampleCollege\% &\\
+4-year college degree & \sampleBachelor\% &\\
+Graduate/professional degree & \sampleAdvanced\% &\\
+& &\\
+\textbf{Party Identification} & &\\
+Democratic (inc. leaners) & \sampleDemocrat\% & 49.0\%\\
+Republican (inc. leaners) & \sampleRepublican\% & 39.0\%\\
+No party preference/Other & \sampleIndependent\% & 11.9\%\\
 \hline
 \end{tabular}
-\caption*{Note: Sample statistics are for the free-recall analysis, with N=\scoreMentions{} mentions from \scoreRespondents{} respondents. Respondents who recalled more identified politicians receive more weight. White/Caucasian includes Hispanic respondents in the survey but is non-Hispanic for the Census benchmark. Hispanic origin is recorded separately from race in the survey.}
+\caption*{Note: Sample statistics are for the free-recall analysis, with N=\scoreMentions{} mentions from \scoreRespondents{} respondents. Respondents who recalled more identified politicians receive more weight. Hispanic origin is recorded separately from race. The ANES percentages are from the historical draft.}
 \end{table}
 \clearpage
 

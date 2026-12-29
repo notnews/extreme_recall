@@ -31,6 +31,17 @@ prepare_survey <- function(survey, name_crosswalk, politician_scores, rating_fie
     left_join(rating_fields, by = "rating_column", relationship = "many-to-one")
   stopifnot(all(is.na(ratings$rating) | between(ratings$rating, 1, 7)))
 
+  # Embedded fields supply slider labels, which can differ from the answers.
+  answers <- respondents |>
+    select(
+      respondent_id,
+      dem_ex_1 = demlead_1_text, rep_ex_1 = replead_1_text,
+      dem_ex_2 = demlead_2_text, rep_ex_2 = replead_2_text,
+      dem_ex_3 = demlead_3_text, rep_ex_3 = replead_3_text,
+      dem_ex_mc = demlead4, rep_ex_mc = replead4
+    ) |>
+    tidyr::pivot_longer(-respondent_id, names_to = "name_column", values_to = "response")
+
   respondents |>
     select(
       respondent_id, respondent_party, age, gender, race, hispanic, educ,
@@ -38,14 +49,20 @@ prepare_survey <- function(survey, name_crosswalk, politician_scores, rating_fie
     ) |>
     tidyr::pivot_longer(
       matches("^(dem|rep)_ex_([123]|mc)$"),
-      names_to = "name_column", values_to = "response"
+      names_to = "name_column", values_to = "slider_label"
     ) |>
+    left_join(answers, by = join_by(respondent_id, name_column), relationship = "one-to-one") |>
     mutate(
       recall_party = stringr::str_sub(name_column, 1, 3),
       position = stringr::str_remove(name_column, "^(dem|rep)_ex_"),
       response_type = if_else(position == "mc", "multiple_choice", "free_recall"),
       recall_order = factor(position, levels = c("1", "2", "3")),
-      response_key = normalize_name(coalesce(response, ""))
+      response_key = normalize_name(coalesce(response, "")),
+      label_key = normalize_name(coalesce(slider_label, "")),
+      label_matches = response_key != "" & (
+        response_key == label_key |
+          (name_column == "dem_ex_mc" & response_key == "joseph biden" & label_key == "joe biden")
+      )
     ) |>
     left_join(
       name_crosswalk,
@@ -60,7 +77,7 @@ prepare_survey <- function(survey, name_crosswalk, politician_scores, rating_fie
         is.na(name) ~ "unrecognized",
         .default = "identified"
       ),
-      rating = if_else(response_key == "", NA_real_, rating),
+      rating = if_else(label_matches, rating, NA_real_),
       score_status = if_else(is.na(cfscore), "unscored", "scored"),
       score_direction = if_else(recall_party == "dem", -cfscore, cfscore),
       perceived_direction = if_else(recall_party == "dem", (7 - rating) / 6, (rating - 1) / 6),
